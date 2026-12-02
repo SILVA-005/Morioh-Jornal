@@ -3,16 +3,46 @@
 /* COMPUTADOR */
 
 @media (min-width: 1024px) {
+    header {
+        background: black url(../imagens/jornal/fundo2.png) no-repeat center / 100% 150%;
+        margin-bottom: -40px;
+        height: 300px;
 
-    header > h1 {font-size: 3em;}
+        flex-direction: column;
+        align-items: start;
+        justify-content: center;
+    }
 
-    menu nav {height: 10vh;}
+    header > h1 {
+        z-index: 3;
+        margin-left: 7vw;
+        font-size: 3em;
+        color: white;
+    }
 
-    .barra li {
-        flex: 1 1 250px;
-        margin: 0 1vw;
-        container-type: inline-size;}
+    header img {
+        z-index: 1;
+        display: block;
+        position: absolute;
+        width: 200px;
+        top: 4vh;
+        left: 7vw;
+    }
 
-    .barra a {text-indent: 16cqi;}
+    header span {display: block;}
 
+    menu {z-index: 4;}
+
+    menu > nav {
+        height: 0;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    .barra {gap: 5vw;}
+
+    .barra a {
+        font-size: 1vw;
+        width: 20vw;
+    }
 }
