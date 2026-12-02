@@ -43,10 +43,6 @@
         font-size: 4em;
     }
 
-    header > img {
-        display: block;
-    }
-
     menu > nav {
         background-color: var(--kira3);
     }
