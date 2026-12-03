@@ -30,6 +30,8 @@
     --kira5: #F2B807;
 }
 
+/* HEADER */
+
 header {
     z-index: 3;
     display: flex;
@@ -107,6 +109,17 @@ menu nav {
 
 .n1:hover, .n2:hover, .n3:hover, .n4:hover {opacity: 70%;}
 
+/* ARTICLE */
+
 p {
     font-size: 2em;
+}
+
+article {
+    display: grid;
+    grid: ;
+}
+
+article img {
+    width: 200px;
 }
