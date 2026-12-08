@@ -112,38 +112,43 @@ menu nav {
 /* ARTICLE */
 
 article {
+    padding: 5px;
     background-color: var(--josuke3);
+}
+
+#btd {
+    z-index: 1;
+    position: absolute;
+    top: 0;
+    left: 1;
+    width: 70%;
+    opacity: ;
+    border: none;
+    filter: drop-shadow(5px 20px 5px);
 }
 
 section {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
     place-items: center;
 }
 
-section > img {
-    height: 100%;
+section img {
     width: 100%;
+    border: solid black 2px;
 }
 
-.not1 {
-    grid-row-start: 1;
-    grid-row-end: 2;
-    grid-column-start: 1;
-    grid-column-end: 2;
+section h3 {
+    background-color: black;
+    color: white;
+    font-family: menu;
+    text-align: center;
 }
 
-.not2 {
-    grid-row-start: 2;
-    grid-row-end: 3;
-    grid-column-start: 2;
-    grid-column-end: 3;
-}
-
-.not3 {
-    grid-row-start: 3;
-    grid-row-end: 4;
-    grid-column-start: 1;
-    grid-column-end: 2;
+section p {
+    font-family: menu;
+    font-size: 0.8em;
+    text-align: justify;
 }
