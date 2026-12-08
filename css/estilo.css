@@ -5,9 +5,14 @@
     src: url(../fontes/jojo.ttf) format(truetype);
 }
 @font-face {
-    font-family: "menu";
-    src: url(../fontes/menu.ttf) format(truetype);
+    font-family: "sans";
+    src: url(../fontes/sans.ttf) format(truetype);
 }
+@font-face {
+    font-family: "amao";
+    src: url(../fontes/amao.ttf) format(truetype);
+}
+
 
 
 * {
@@ -59,7 +64,8 @@ menu {
     top: 0;
 }
 
-menu nav {
+
+menu > nav {
     padding: 38px;
     background-color: var(--kira2);
     box-shadow: 0 0 10px black;
@@ -79,9 +85,9 @@ menu nav {
     transform: translate(-50%, -50%);
 }
 
-.lanche img {width: 80px;}
+.lanche > img {width: 80px;}
 
-.lanche img:hover {
+.lanche > img:hover {
     filter: drop-shadow(0 0 8px white);
     transition-duration: 300ms;
 }
@@ -98,7 +104,7 @@ menu nav {
     filter: drop-shadow(0 0 4px white);
     width: 100%;
     height: 60px;
-    font-family: menu;
+    font-family: "sans";
     color: white;
     text-decoration: none;
     text-indent: 40px;
@@ -112,19 +118,20 @@ menu nav {
 /* ARTICLE */
 
 article {
+    position: relative;
     padding: 5px;
     background-color: var(--josuke3);
+    overflow: hidden;
 }
 
 #btd {
     z-index: 1;
     position: absolute;
-    top: 0;
+    top: 50%;
     left: 1;
     width: 70%;
     opacity: ;
-    border: none;
-    filter: drop-shadow(5px 20px 5px);
+    filter: drop-shadow(-20px -10px 0px rgba(0, 0, 0, 0.7));
 }
 
 section {
@@ -135,7 +142,7 @@ section {
     place-items: center;
 }
 
-section img {
+section > div > img {
     width: 100%;
     border: solid black 2px;
 }
@@ -143,12 +150,53 @@ section img {
 section h3 {
     background-color: black;
     color: white;
-    font-family: menu;
+    font-family: "sans";
     text-align: center;
 }
 
 section p {
-    font-family: menu;
+    font-family: "sans";
     font-size: 0.8em;
     text-align: justify;
+}
+
+aside {
+    z-index: 1;
+    cursor: pointer;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+aside > img {
+    display: block;
+    width: 300px;
+    filter: drop-shadow(-4px -2px 3px rgba(0, 0, 0, 0.6));
+}
+
+aside > p {
+    z-index: 1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-family: "amao";
+    font-size: 1.2em;
+    font-weight: bold;
+    text-indent: 30px;
+}
+
+.rosa {
+    color: var(--josuke1);
+}
+
+footer {
+    display: flex;
+    height: 50px;
+    padding: 0 10px;
+    background-color: var(--kira2);
+    font-family: "sans";
+    font-size: 1.4em;
+    color: var(--josuke3);
+    align-items: center;
+    justify-content: end;
 }
