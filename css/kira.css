@@ -1,0 +1,16 @@
+@charset "UTF-8";
+
+header::before {opacity: 1;}
+article::before {opacity: 1;}
+#btd {opacity: 1;}
+aside > p {opacity: 1;}
+
+section h3 {
+    background-color: white;
+    color: black;
+}
+section p {
+    -webkit-text-stroke: 3px black;
+    color: white;
+    paint-order: stroke fill;
+}

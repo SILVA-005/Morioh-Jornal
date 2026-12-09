@@ -49,6 +49,19 @@ header {
     padding-bottom: 20px;
 }
 
+header::before { /* KIRA */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(to bottom, transparent 50%, var(--kira2)), url(../imagens/jornal/banner-btd.jfif) center / 100% no-repeat;
+
+    opacity: 0;
+    transition: opacity 2s ease-in;
+    pointer-events: none;
+}
+
 header > h1 {
     font-family: "jojo";
     font-size: 2.5em;
@@ -119,9 +132,23 @@ menu > nav {
 
 article {
     position: relative;
+    isolation: isolate;
     padding: 5px;
     background-color: var(--josuke3);
     overflow: hidden;
+}
+
+article::before { /* KIRA */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: radial-gradient(transparent, black), url(../imagens/jornal/kira.jfif) no-repeat center top / cover;
+
+    opacity: 0;
+    transition: opacity 2s ease-in;
+    pointer-events: none;
 }
 
 #btd {
@@ -130,7 +157,8 @@ article {
     top: 50%;
     left: 1;
     width: 70%;
-    opacity: ;
+    opacity: 0;
+    transition: opacity 1s ease-out;
     filter: drop-shadow(-20px -10px 0px rgba(0, 0, 0, 0.7));
 }
 
@@ -152,12 +180,20 @@ section h3 {
     color: white;
     font-family: "sans";
     text-align: center;
+
+    transition: background-color 2s ease-in,
+    color 2s ease-in;
 }
 
 section p {
+    -webkit-text-stroke: 3px white;
+    paint-order: stroke fill;
     font-family: "sans";
     font-size: 0.8em;
     text-align: justify;
+
+    transition: color 2s ease-in,
+    -webkit-text-stroke 2s ease-in;
 }
 
 aside {
@@ -183,6 +219,8 @@ aside > p {
     font-size: 1.2em;
     font-weight: bold;
     text-indent: 30px;
+    pointer-events: none;
+    opacity: 0;
 }
 
 .rosa {
