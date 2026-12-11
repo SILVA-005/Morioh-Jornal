@@ -11,7 +11,7 @@ botao.addEventListener("click", () => {
     } else {
 
         tema.setAttribute("href", "");
-        botao.setAttribute("src", "imagens/jornal/pagina.png");
+        botao.setAttribute("src", "imagens/jornal/dobrapq.png");
 
     }
 
