@@ -2,12 +2,16 @@
 
 header::before {opacity: 1;}
 article::before {opacity: 1;}
+.intro::before {opacity: 1;}
 #btd {opacity: 1;}
+section > div > img {border: solid var(--kira3) 2px;}
+section h3 {background-color: var(--kira3);}
 aside > p {opacity: 1;}
 
-section h3 {
-    background-color: white;
-    color: black;
+.intro {
+    color: white;
+    -webkit-text-stroke: 4px black;
+    paint-order: stroke fill;
 }
 section p {
     -webkit-text-stroke: 3px black;

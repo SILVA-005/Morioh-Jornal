@@ -4,16 +4,16 @@
     font-family: "jojo";
     src: url(../fontes/jojo.ttf) format(truetype);
 }
-@font-face {
-    font-family: "sans";
-    src: url(../fontes/sans.ttf) format(truetype);
-}
+
 @font-face {
     font-family: "amao";
     src: url(../fontes/amao.ttf) format(truetype);
 }
 
-
+@font-face {
+    font-family: "cursiva";
+    src: url(../fontes/cursiva.ttf) format(truetype);
+}
 
 * {
     padding: 0; 
@@ -55,7 +55,7 @@ header::before { /* KIRA */
     inset: 0;
     z-index: -1;
 
-    background: linear-gradient(to bottom, transparent 50%, var(--kira2)), url(../imagens/jornal/banner-btd.jfif) center / 100% no-repeat;
+    background: linear-gradient(to bottom, transparent 50%, var(--kira2)), url(../imagens/jornal/introbtd.jfif) center / 100% no-repeat;
 
     opacity: 0;
     transition: opacity 2s ease-in;
@@ -135,6 +135,8 @@ article {
     isolation: isolate;
     background-color: var(--josuke3);
     overflow: hidden;
+    font-family: "cursiva";
+    font-size: 20px;
 }
 
 article::before { /* KIRA */
@@ -153,7 +155,7 @@ article::before { /* KIRA */
 #btd {
     z-index: 1;
     position: absolute;
-    top: 60%;
+    bottom: 0;
     left: 1;
     width: 70%;
     opacity: 0;
@@ -161,11 +163,46 @@ article::before { /* KIRA */
     filter: drop-shadow(-20px -10px 0px rgba(0, 0, 0, 0.7));
 }
 
-.relogio {
-    margin: 40px 0;
+.intro {
+    position: relative;
+    isolation: isolate;
+    background: white url(../imagens/jornal/intro.jfif) no-repeat center / cover fixed;
     padding: 20px;
-    background: white url(../imagens/jornal/banner-tablet.jpg) no-repeat center / cover;
-    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+    padding-bottom: 25px;
+    font-family: "cursiva";
+    font-size: 20px;
+    color: black;
+    -webkit-text-stroke: 4px white;
+    paint-order: stroke fill;
+
+    transition: color 2s ease-in,
+    -webkit-text-stroke 2s ease-in;
+}
+
+.intro::before { /* KIRA */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: white url(../imagens/jornal/banner-btd.jfif) repeat center / contain fixed;
+
+    opacity: 0;
+    transition: opacity 2s ease-in;
+    pointer-events: none;
+}
+
+.intro > h3 {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.relogio {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: linear-gradient(to right, transparent 10%, lightblue), url(../imagens/jornal/banner-tablet.jpg) no-repeat center / cover;
+    border-top: 3px solid var(--kira3);
+    border-bottom: 3px solid var(--kira3);
 
     font-family: jojo;
     color: white;
@@ -199,22 +236,22 @@ section {
 section > div > img {
     width: 100%;
     border: solid black 2px;
+
+    transition: border 2s ease-in;
 }
 
 section h3 {
-    background-color: black;
+    background-color: var(--kira2);
     color: white;
-    font-family: "sans";
     text-align: center;
-
+    
     transition: background-color 2s ease-in,
     color 2s ease-in;
 }
 
 section p {
-    -webkit-text-stroke: 3px white;
+    -webkit-text-stroke: 2px white;
     paint-order: stroke fill;
-    font-family: "sans";
     font-size: 0.8em;
     text-align: justify;
 
@@ -232,7 +269,7 @@ aside {
 
 aside > img {
     display: block;
-    width: 300px;
+    width: 45vw;
     filter: drop-shadow(-4px -2px 3px rgba(0, 0, 0, 0.6));
 }
 
@@ -242,7 +279,7 @@ aside > p {
     top: 50%;
     left: 50%;
     font-family: "amao";
-    font-size: 1.2em;
+    font-size: clamp(0.75rem, 3vw, 2rem);
     font-weight: bold;
     text-indent: 30px;
     pointer-events: none;
