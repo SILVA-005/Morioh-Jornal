@@ -10,7 +10,7 @@ aside > p {opacity: 1;}
 
 .intro {
     color: white;
-    -webkit-text-stroke: 4px black;
+    -webkit-text-stroke: 4px var(--kira2);
     paint-order: stroke fill;
 }
 section p {
