@@ -1,18 +1,33 @@
 @charset "UTF-8";
 
-header::before {opacity: 1;}
-article::before {opacity: 1;}
-.intro::before {opacity: 1;}
-.relogio::before {opacity: 1;}
 #btd {opacity: 1;}
 aside > p {opacity: 1;}
 .pagina > p {opacity: 1;}
 
+header {
+    background: linear-gradient(to bottom, transparent 50%, var(--kira2)), url(../imagens/jornal/introbtd.jfif) center / 100% no-repeat;
+}
+
+article {
+    background: radial-gradient(transparent, black), url(../imagens/jornal/kira.jfif) no-repeat center top / cover fixed;
+}
+
 .intro {
+    background: radial-gradient(transparent, black), url(../imagens/jornal/kira.jfif) no-repeat center top / cover fixed;
     color: black;
     -webkit-text-stroke: 4px white;
     paint-order: stroke fill;
 }
+
+.relogio {
+    background: linear-gradient(to right, transparent 10%, var(--kira1)), url(../imagens/jornal/banner-btd.jpg) repeat center center / 25% auto;
+    border-top: 3px solid black;
+    border-bottom: 3px solid black;
+    color: white;
+    -webkit-text-stroke: 5px black;
+    paint-order: stroke fill;
+}
+
 section p, article > p {
     color: white;
     -webkit-text-stroke: 3px black;
@@ -25,14 +40,6 @@ section h3 {
     background-color: var(--kira3);
     border: solid white 2px;
     color: white;
-}
-
-.relogio {
-    border-top: 3px solid black;
-    border-bottom: 3px solid black;
-    color: white;
-    -webkit-text-stroke: 5px black;
-    paint-order: stroke fill;
 }
 
 aside {

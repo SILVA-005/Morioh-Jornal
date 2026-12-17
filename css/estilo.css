@@ -51,19 +51,6 @@ header {
     padding-bottom: 20px;
 }
 
-header::before { /* KIRA */
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background: linear-gradient(to bottom, transparent 50%, var(--kira2)), url(../imagens/jornal/introbtd.jfif) center / 100% no-repeat;
-
-    opacity: 0;
-    transition: opacity 2s ease-in;
-    pointer-events: none;
-}
-
 header > h1 {
     font-family: "jojo";
     font-size: 2.5em;
@@ -82,7 +69,6 @@ menu {
 menu > nav {
     padding: 38px;
     background-color: var(--kira2);
-    box-shadow: 0 0 10px black;
 
     display: flex;
     align-items: center;
@@ -101,11 +87,6 @@ menu > nav {
 
 .lanche > img {width: 80px;}
 
-.lanche > img:hover {
-    filter: drop-shadow(0 0 8px white);
-    transition-duration: 300ms;
-}
-
 .barra {
     list-style: none;
 
@@ -115,7 +96,6 @@ menu > nav {
 
 .barra a {
     background: url(../imagens/jornal/continua.png) no-repeat center / 100%;
-    filter: drop-shadow(0 0 4px white);
     width: 100%;
     height: 60px;
     font-family: "sans";
@@ -138,19 +118,6 @@ article {
     overflow: hidden;
     font-family: "cursiva";
     font-size: 20px;
-}
-
-article::before { /* KIRA */
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background: radial-gradient(transparent, black), url(../imagens/jornal/kira.jfif) no-repeat center top / cover fixed;
-
-    opacity: 0;
-    transition: opacity 2s ease-in;
-    pointer-events: none;
 }
 
 #btd {
@@ -176,22 +143,6 @@ article::before { /* KIRA */
     color: var(--kira3);
     -webkit-text-stroke: 4px white;
     paint-order: stroke fill;
-
-    transition: color 2s ease-in,
-    -webkit-text-stroke 2s ease-in;
-}
-
-.intro::before { /* KIRA */
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background: radial-gradient(transparent, black), url(../imagens/jornal/kira.jfif) no-repeat center top / cover fixed;
-
-    opacity: 0;
-    transition: opacity 2s ease-in;
-    pointer-events: none;
 }
 
 .intro > h3 {
@@ -216,34 +167,16 @@ article::before { /* KIRA */
     display: flex;
     flex-direction: column;
     align-items: end;
-
-    transition: color 2s ease-in,
-    -webkit-text-stroke 2s ease-in,
-    border-top 2s ease-in,
-    border-bottom 2s ease-in;
-}
-
-.relogio::before { /* KIRA */
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background: linear-gradient(to right, transparent 10%, var(--kira1)), url(../imagens/jornal/banner-btd.jpg) repeat center center / 25% auto;
-
-    opacity: 0;
-    transition: opacity 2s ease-in;
-    pointer-events: none;
 }
 
 #horas {
     margin-right: 20px;
-    font-size: 70px;
+    font-size: clamp(12px, 20vw, 70px);
     font-weight: bold;
 }
 
 #data {
-    font-size: 20px;
+    font-size: clamp(12px, 4vw, 20px);
 }
 
 section {
@@ -258,8 +191,6 @@ section {
 section > div > img {
     width: 100%;
     border: solid var(--kira3) 2px;
-
-    transition: border 2s ease-in;
 }
 
 section h3 {
@@ -273,10 +204,6 @@ section h3 {
     text-align: center;
     border: solid #0D0259 2px;
     border-radius: 5px 5px 0px 0px;
-    
-    transition: background-color 2s ease-in,
-    border 2s ease-in,
-    color 2s ease-in;
 }
 
 section p, article > p {
@@ -284,9 +211,6 @@ section p, article > p {
     paint-order: stroke fill;
     font-size: clamp(12px, 3vw, 24px);
     text-align: justify;
-
-    transition: color 2s ease-in,
-    -webkit-text-stroke 2s ease-in;
 }
 
 .pagina {
@@ -296,12 +220,12 @@ section p, article > p {
     bottom: 0;
     right: 0;
 
-     flex: 1 1 0;
+    flex: 1 1 0;
 }
 
 .pagina > img {
     display: block;
-    width: 45vw;
+    width: 55vw;
     filter: drop-shadow(-4px -2px 3px rgba(0, 0, 0, 0.6));
 }
 
@@ -311,7 +235,7 @@ section p, article > p {
     top: 50%;
     left: 50%;
     font-family: "amao";
-    font-size: 100%;
+    font-size: clamp(12px, 5vw, 24px);
     font-weight: bold;
     text-indent: 30px;
     pointer-events: none;
@@ -325,14 +249,6 @@ aside {
     padding: 10px;
     background-color: var(--josuke1);
     border-radius: 15px;
-}
-
-aside,
-aside * {
-    transition: background-color 2s ease-in,
-    border 2s ease-in,
-    border-bottom 2s ease-in,
-    color 2s ease-in;
 }
 
 aside > h1, aside > h3 {
@@ -391,7 +307,7 @@ footer {
     padding: 0 10px;
     background-color: var(--kira2);
     font-family: "super";
-    font-size: 3.5vw;
+    font-size: 4vw;
     color: white;
     align-items: center;
     justify-content: space-between;
