@@ -17,7 +17,7 @@
 
 @font-face {
     font-family: "super";
-    src: url(../fontes/super.ttf) format(truetype);
+    src: url(../fontes/super.otf) format(opentype);
 }
 
 * {
@@ -29,15 +29,12 @@
 :root {
     --josuke1: #D94E8F;
     --josuke2: #6374A6;
-    --josuke3: #BBBF41;
+    --josuke3: #ffb0d5;
     --josuke4: #F2E205;
-    --josuke5: #F2CB05;
 
     --kira1: #BF046B;
     --kira2: #8C1684;
     --kira3: #0D0259;
-    --kira4: #F2CB07;
-    --kira5: #F2B807;
 }
 
 /* HEADER */
@@ -81,7 +78,6 @@ menu {
     position: sticky;
     top: 0;
 }
-
 
 menu > nav {
     padding: 38px;
@@ -138,7 +134,7 @@ menu > nav {
 article {
     position: relative;
     isolation: isolate;
-    background-color: var(--josuke3);
+    background-color: var(--josuke2);
     overflow: hidden;
     font-family: "cursiva";
     font-size: 20px;
@@ -171,7 +167,7 @@ article::before { /* KIRA */
 .intro {
     position: relative;
     isolation: isolate;
-    background: white url(../imagens/jornal/intro.jfif) no-repeat center / cover fixed;
+    background: var(--josuke2) url(../imagens/jornal/intro.jfif) no-repeat center / cover fixed;
     padding: 20px;
     padding-bottom: 25px;
     box-shadow: inset 0 0 80px var(--kira3);
@@ -191,8 +187,7 @@ article::before { /* KIRA */
     inset: 0;
     z-index: -1;
 
-    background: white url(../imagens/jornal/banner-btd.jfif) repeat center / contain fixed;
-    box-shadow: inset 0 0 80px black;
+    background: radial-gradient(transparent, black), url(../imagens/jornal/kira.jfif) no-repeat center top / cover fixed;
 
     opacity: 0;
     transition: opacity 2s ease-in;
@@ -205,6 +200,8 @@ article::before { /* KIRA */
 }
 
 .relogio {
+    position: relative;
+    isolation: isolate;
     margin-bottom: 20px;
     padding: 20px;
     background: linear-gradient(to right, transparent 10%, lightblue), url(../imagens/jornal/banner-tablet.jpg) no-repeat center / cover;
@@ -219,6 +216,24 @@ article::before { /* KIRA */
     display: flex;
     flex-direction: column;
     align-items: end;
+
+    transition: color 2s ease-in,
+    -webkit-text-stroke 2s ease-in,
+    border-top 2s ease-in,
+    border-bottom 2s ease-in;
+}
+
+.relogio::before { /* KIRA */
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background: linear-gradient(to right, transparent 10%, var(--kira1)), url(../imagens/jornal/banner-btd.jpg) repeat center center / 25% auto;
+
+    opacity: 0;
+    transition: opacity 2s ease-in;
+    pointer-events: none;
 }
 
 #horas {
@@ -242,24 +257,32 @@ section {
 
 section > div > img {
     width: 100%;
-    border: solid black 2px;
+    border: solid var(--kira3) 2px;
 
     transition: border 2s ease-in;
 }
 
 section h3 {
-    background-color: var(--kira2);
-    color: white;
+    padding: 5px 0;
+    background-color: white;
+    font-size: clamp(12px, 3vw, 24px);
+    font-family: "super";
+    font-weight: lighter;
+    letter-spacing: 10%;
+    color: var(--kira3);
     text-align: center;
+    border: solid #0D0259 2px;
+    border-radius: 5px 5px 0px 0px;
     
     transition: background-color 2s ease-in,
+    border 2s ease-in,
     color 2s ease-in;
 }
 
-section p {
+section p, article > p {
     -webkit-text-stroke: 2px white;
     paint-order: stroke fill;
-    font-size: 0.8em;
+    font-size: clamp(12px, 3vw, 24px);
     text-align: justify;
 
     transition: color 2s ease-in,
@@ -272,6 +295,8 @@ section p {
     position: absolute;
     bottom: 0;
     right: 0;
+
+     flex: 1 1 0;
 }
 
 .pagina > img {
@@ -286,7 +311,7 @@ section p {
     top: 50%;
     left: 50%;
     font-family: "amao";
-    font-size: clamp(0.75rem, 3vw, 2rem);
+    font-size: 100%;
     font-weight: bold;
     text-indent: 30px;
     pointer-events: none;
@@ -297,23 +322,47 @@ section p {
 
 aside {
     margin: 20px;
-    background-color: var(--josuke1);
     padding: 10px;
+    background-color: var(--josuke1);
+    border-radius: 15px;
 }
 
+aside,
+aside * {
+    transition: background-color 2s ease-in,
+    border 2s ease-in,
+    border-bottom 2s ease-in,
+    color 2s ease-in;
+}
+
+aside > h1, aside > h3 {
+    font-family: "super";
+    text-align: center;
+    color: var(--josuke3);
+}
+
+aside > h3 {text-decoration: underline;}
+
 .mural {
-    margin: 40px 0;
+    margin: 20px 0;
     padding: 10px;
-    background-color: var(--kira5);
+    background-color: var(--josuke3);
+    box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.8);
+    border-radius: 15px;
     
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
 }
 
-.mural h2 {width: 100%;}
+.mural h2 {
+    width: 100%;
+    font-family: "super";
+    color: var(--josuke1);
+    border-bottom: 4px dashed var(--josuke1);
+}
 
-.mural div {
+.mural > div {
     width: 50%;
     overflow: hidden;
 }
@@ -321,10 +370,19 @@ aside {
 .mural img {
     width: 100%;
     display: block;
+    border: solid var(--josuke1) 3px;
+    border-radius: 30px;
 }
 
 .mural p {
     flex: 1 1 0;
+    font-size: clamp(12px, 4vw, 24px);
+    align-content: center;
+}
+
+article > p {
+    margin-bottom: 50px;
+    padding: 0 40px;
 }
 
 footer {
@@ -332,9 +390,16 @@ footer {
     height: 50px;
     padding: 0 10px;
     background-color: var(--kira2);
-    font-family: "sans";
-    font-size: 1.4em;
-    color: var(--josuke3);
+    font-family: "super";
+    font-size: 3.5vw;
+    color: white;
     align-items: center;
-    justify-content: end;
+    justify-content: space-between;
+}
+
+#copyright {
+    margin-bottom: 5px;
+    align-self: flex-end;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 2vw;
 }
