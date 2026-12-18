@@ -113,7 +113,6 @@ menu > nav {
 
 article {
     position: relative;
-    isolation: isolate;
     background-color: var(--josuke2);
     overflow: hidden;
     font-family: "cursiva";
@@ -132,8 +131,6 @@ article {
 }
 
 .intro {
-    position: relative;
-    isolation: isolate;
     background: var(--josuke2) url(../imagens/jornal/intro.jfif) no-repeat center / cover fixed;
     padding: 20px;
     padding-bottom: 25px;
@@ -151,11 +148,7 @@ article {
 }
 
 .relogio {
-    position: relative;
-    isolation: isolate;
-    height: 200px;
-    margin-bottom: 20px;
-    padding: 20px;
+
     background: linear-gradient(to right, transparent 10%, lightblue), url(../imagens/jornal/banner-tablet.jpg) no-repeat center / cover;
     border-top: 3px solid var(--kira3);
     border-bottom: 3px solid var(--kira3);
@@ -168,7 +161,6 @@ article {
     display: flex;
     flex-direction: column;
     align-items: end;
-    gap: 20px;
 }
 
 #horas {
@@ -237,7 +229,7 @@ section p, article > p {
     top: 50%;
     left: 50%;
     font-family: "amao";
-    font-size: clamp(12px, 5vw, 24px);
+    font-size: clamp(12px, 4vw, 24px);
     font-weight: bold;
     text-indent: 30px;
     pointer-events: none;
